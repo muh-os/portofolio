@@ -1492,3 +1492,8 @@ background:
         .showcase-media { background: #f3f6fb !important; }
         .showcase-card, .profile-entry-card, .stat-card, .certificate-card { break-inside: avoid; }
     }
+
+    /* Indikator loading halus sebelum 3D card muncul */
+iframe[src*="3d-card"] {
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.08) 0%, transparent 65%);
+}
