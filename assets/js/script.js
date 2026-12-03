@@ -1254,3 +1254,14 @@ window.addEventListener('DOMContentLoaded', () => {
   }, 500);
   setTimeout(() => clearInterval(timer), 15000);
 });
+
+if (canvas.dataset.touchFixed) return true;
+      canvas.dataset.touchFixed = 'true';
+
+      // --- TAMBAHKAN 2 BARIS INI UNTUK MEMATIKAN LOADING ---
+      const stage = document.getElementById('hero3dStage');
+      if (stage) stage.classList.add('is-loaded');
+      setTimeout(() => {
+    const stage = document.getElementById('hero3dStage');
+    if (stage) stage.classList.add('is-loaded');
+  }, 5000);

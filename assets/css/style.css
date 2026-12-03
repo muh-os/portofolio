@@ -1501,3 +1501,45 @@ iframe[src*="3d-card"] {
 .hero-3d-stage {
   background: radial-gradient(circle at center, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
 }
+
+/* Animasi loading sebelum 3D ID Card muncul */
+.hero-3d-stage {
+  position: relative;
+}
+
+.hero-3d-stage::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border: 3px solid rgba(96, 165, 250, 0.2);
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: cardSpin 0.8s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* Sembunyikan spinner saat 3D card sudah siap */
+.hero-3d-stage.is-loaded::before {
+  opacity: 0;
+}
+
+.hero-3d-frame {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero-3d-stage.is-loaded .hero-3d-frame {
+  opacity: 1;
+}
+
+@keyframes cardSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
