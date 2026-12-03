@@ -1584,3 +1584,42 @@ iframe[src*="3d-card"] {
 :root:not([data-theme="light"]) .contact-icon img[src*="location"] {
     filter: brightness(0) invert(0.92);
 }
+
+/* Hilangkan kotak background manual pada semua icon */
+.find-me a,
+.contact-icon {
+    width: auto !important;
+    height: auto !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.find-me a img {
+    width: 22px;
+    height: 22px;
+    display: block;
+    object-fit: contain;
+    transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.find-me a:hover img {
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+.contact-icon img {
+    width: 24px;
+    height: 24px;
+    display: block;
+    object-fit: contain;
+}
+
+/* Warna icon monokrom (GitHub & Location) mengikuti tema gelap/terang */
+:root:not([data-theme="light"]) .find-me a img[src*="github"],
+:root:not([data-theme="light"]) .contact-icon img[src*="github"],
+:root:not([data-theme="light"]) .contact-icon img[src*="location"] {
+    filter: brightness(0) invert(0.92);
+}
