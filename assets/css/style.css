@@ -1538,4 +1538,49 @@ iframe[src*="3d-card"] {
   to {
     transform: rotate(360deg);
   }
+}/* === CLEAN ICON STYLING (TANPA BACKGROUND MANUAL) === */
+.status-dot {
+    display: none !important;
+}
+
+.find-me a {
+    width: 26px;
+    height: 26px;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+.find-me a img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.find-me a:hover img {
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+.contact-icon {
+    width: 28px !important;
+    height: 28px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.contact-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Pastikan SVG monokrom (GitHub & Location) tetap kontras di mode gelap */
+:root:not([data-theme="light"]) .find-me a img[src*="github"],
+:root:not([data-theme="light"]) .contact-icon img[src*="github"],
+:root:not([data-theme="light"]) .contact-icon img[src*="location"] {
+    filter: brightness(0) invert(0.92);
 }

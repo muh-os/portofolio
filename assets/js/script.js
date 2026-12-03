@@ -65,6 +65,7 @@ const translations = {
         statCertificates: "Sertifikat dan piagam",
         statAchievements: "Prestasi dan partisipasi",
         educationHeading: "Pendidikan",
+        eduTimelineTitle: "Perjalanan Sekolah",
         experienceHeading: "Pengalaman",
         smkMajor: "Teknik Jaringan Komputer dan Telekomunikasi (XII TJKT 4)",
         juniorHighSubtitle: "Sekolah Menengah Pertama",
@@ -192,6 +193,7 @@ const translations = {
         statCertificates: "Certificates and awards",
         statAchievements: "Awards and participation",
         educationHeading: "Education",
+        eduTimelineTitle: "Education Journey",
         experienceHeading: "Experience",
         smkMajor: "Computer and Telecommunications Network Engineering (XII TJKT 4)",
         juniorHighSubtitle: "Junior High School",
@@ -1035,7 +1037,7 @@ function initializeMotionEnhancements() {
         refreshHeadingWords();
         addGsapEntrances(motion.gsap, ".skills-heading > p:last-child", ".skills-section");
         addGsapEntrances(motion.gsap, ".portfolio-heading > p", ".portfolio-section");
-        addGsapEntrances(motion.gsap, ".contact-copy > p:not(.eyebrow)", "#contact");
+        addGsapEntrances(motion.gsap, ".contact-copy > p", "#contact");
         addGsapEntrances(motion.gsap, ".stats-grid .stat-card", ".stats-grid");
         addGsapEntrances(motion.gsap, ".skill-pill, .tool-pill", ".skills-grid");
         addGsapEntrances(motion.gsap, ".profile-narrative-grid .profile-entry-card", "#profileNarrative");
