@@ -1623,3 +1623,101 @@ iframe[src*="3d-card"] {
 :root:not([data-theme="light"]) .contact-icon img[src*="location"] {
     filter: brightness(0) invert(0.92);
 }
+
+/* Sembunyikan nama mobile di layar desktop */
+.mobile-brand {
+    display: none;
+}
+
+/* === MOBILE TOP HEADER & BOTTOM NAVIGATION BAR === */
+@media (max-width: 720px) {
+    body {
+        padding-bottom: 68px; /* Ruang aman agar footer tidak tertutup bottom bar */
+    }
+
+    /* 1. Top Bar: Identitas di kiri + Trigger Bahasa & Tema di kanan */
+    .site-header {
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 54px !important;
+        justify-content: space-between !important;
+        padding: 8px 16px !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--line) !important;
+        border-radius: 0 !important;
+        transform: none !important;
+    }
+
+    .mobile-brand {
+        display: inline-flex;
+        align-items: center;
+        color: var(--text);
+        font: 700 15px var(--font-display);
+        letter-spacing: -0.02em;
+        text-decoration: none;
+    }
+
+    .header-controls {
+        padding-left: 0 !important;
+        border-left: none !important; /* Hilangkan garis vertikal pemisah */
+        gap: 8px !important;
+    }
+
+    /* 2. Bottom Bar: 5 Menu Navigasi Lega dengan Ikon + Keterangan Teks */
+    .floating-nav {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 110;
+        display: grid !important;
+        grid-template-columns: repeat(5, 1fr);
+        width: 100%;
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) !important;
+        border: 0 !important;
+        border-top: 1px solid var(--line) !important;
+        border-radius: 0 !important;
+        background: color-mix(in srgb, var(--bg-raised) 92%, transparent) !important;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Matikan kapsul geser desktop agar tidak terpotong di mobile */
+    .nav-highlight {
+        display: none !important;
+    }
+
+    .nav-link {
+        flex-direction: column;
+        justify-content: center;
+        min-height: 48px !important;
+        padding: 4px 2px !important;
+        gap: 4px !important;
+        border-radius: 10px !important;
+        color: var(--muted);
+    }
+
+    .nav-link i {
+        font-size: 16px !important;
+    }
+
+    .nav-link span {
+        display: block !important; /* Tampilkan label agar user tahu arah menu */
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.01em;
+    }
+
+    .nav-link.active {
+        background: rgba(79, 139, 255, 0.14) !important;
+        color: var(--blue-bright) !important;
+    }
+
+    .hero {
+        padding-top: 86px !important; /* Sesuaikan jarak atas dengan tinggi top bar baru */
+    }
+}
