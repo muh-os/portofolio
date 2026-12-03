@@ -1198,3 +1198,28 @@ if (window.portfolioMotionLibraries) initializeMotionEnhancements();
     steps.forEach(step => stepObserver.observe(step));
     setActiveSchool("sd");
 })();
+
+// Perbaikan kontrol sentuh 3D ID Card di layar HP
+window.addEventListener('DOMContentLoaded', () => {
+  const cardFrame = document.querySelector('iframe[src*="3d-card"]');
+  if (!cardFrame) return;
+
+  const applyTouchFix = () => {
+    try {
+      const doc = cardFrame.contentDocument;
+      const win = cardFrame.contentWindow;
+      if (!doc || !win) return;
+
+      const style = doc.createElement('style');
+      style.textContent = 'html, body, canvas { touch-action: none !important; overscroll-behavior: none; }';
+      doc.head.appendChild(style);
+
+      win.addEventListener('touchend', () => {
+        win.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+      }, { passive: true });
+    } catch (e) {}
+  };
+
+  cardFrame.addEventListener('load', applyTouchFix);
+  applyTouchFix();
+});
