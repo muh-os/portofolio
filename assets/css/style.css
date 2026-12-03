@@ -1629,26 +1629,45 @@ iframe[src*="3d-card"] {
     display: none;
 }
 
-/* === MOBILE TOP HEADER & BOTTOM NAVIGATION BAR === */
+/* Sembunyikan nama mobile di layar desktop */
+.mobile-brand {
+    display: none;
+}
+
+/* === MOBILE FLOATING TOP HEADER & FLOATING BOTTOM DOCK === */
 @media (max-width: 720px) {
     body {
-        padding-bottom: 68px; /* Ruang aman agar footer tidak tertutup bottom bar */
+        padding-bottom: 84px;
     }
 
-    /* 1. Top Bar: Identitas di kiri + Trigger Bahasa & Tema di kanan */
+    /* 1. Top Header: Nama di kiri + Trigger Bahasa & Tema di kanan */
     .site-header {
+        position: fixed !important;
         top: 0 !important;
         left: 0 !important;
         right: 0 !important;
+        z-index: 100 !important;
         width: 100% !important;
         max-width: 100% !important;
-        min-height: 54px !important;
+        min-height: 56px !important;
+        display: flex !important;
+        align-items: center !important;
         justify-content: space-between !important;
         padding: 8px 16px !important;
         border: 0 !important;
         border-bottom: 1px solid var(--line) !important;
         border-radius: 0 !important;
+        background: color-mix(in srgb, var(--bg) 88%, transparent) !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18) !important;
+        /* Matikan filter & will-change di induk agar bottom bar bebas ke bawah layar */
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         transform: none !important;
+        will-change: auto !important;
+    }
+
+    .site-header::before {
+        display: none !important;
     }
 
     .mobile-brand {
@@ -1661,31 +1680,41 @@ iframe[src*="3d-card"] {
     }
 
     .header-controls {
-        padding-left: 0 !important;
-        border-left: none !important; /* Hilangkan garis vertikal pemisah */
+        display: flex !important;
+        align-items: center !important;
         gap: 8px !important;
+        padding-left: 0 !important;
+        border-left: none !important;
     }
 
-    /* 2. Bottom Bar: 5 Menu Navigasi Lega dengan Ikon + Keterangan Teks */
+    /* 2. Floating Bottom Dock (Gaya Kapsul Modern seperti PC) */
     .floating-nav {
         position: fixed !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        z-index: 110;
+        top: auto !important;
+        bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+        left: 12px !important;
+        right: 12px !important;
+        z-index: 120 !important;
         display: grid !important;
         grid-template-columns: repeat(5, 1fr);
-        width: 100%;
-        padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) !important;
-        border: 0 !important;
-        border-top: 1px solid var(--line) !important;
-        border-radius: 0 !important;
-        background: color-mix(in srgb, var(--bg-raised) 92%, transparent) !important;
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        width: auto !important;
+        max-width: 460px;
+        margin-inline: auto !important;
+        padding: 6px !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        border-radius: 20px !important;
+        background: rgba(12, 18, 32, 0.86) !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.14) !important;
+        backdrop-filter: blur(16px) saturate(150%) !important;
+        -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
     }
 
-    /* Matikan kapsul geser desktop agar tidak terpotong di mobile */
+    :root[data-theme="light"] .floating-nav {
+        border-color: rgba(31, 57, 94, 0.14) !important;
+        background: rgba(255, 255, 255, 0.9) !important;
+        box-shadow: 0 10px 28px rgba(31, 57, 94, 0.16) !important;
+    }
+
     .nav-highlight {
         display: none !important;
     }
@@ -1694,10 +1723,11 @@ iframe[src*="3d-card"] {
         flex-direction: column;
         justify-content: center;
         min-height: 48px !important;
-        padding: 4px 2px !important;
+        padding: 5px 2px !important;
         gap: 4px !important;
-        border-radius: 10px !important;
+        border-radius: 14px !important;
         color: var(--muted);
+        transition: background 180ms ease, color 180ms ease, transform 180ms ease;
     }
 
     .nav-link i {
@@ -1705,7 +1735,7 @@ iframe[src*="3d-card"] {
     }
 
     .nav-link span {
-        display: block !important; /* Tampilkan label agar user tahu arah menu */
+        display: block !important;
         font-size: 10px;
         font-weight: 600;
         line-height: 1;
@@ -1713,11 +1743,21 @@ iframe[src*="3d-card"] {
     }
 
     .nav-link.active {
-        background: rgba(79, 139, 255, 0.14) !important;
+        background: rgba(79, 139, 255, 0.18) !important;
         color: var(--blue-bright) !important;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
     }
 
+    /* Rapikan jarak Hero & posisi scroll-cue agar tidak menabrak ikon sosial media */
     .hero {
-        padding-top: 86px !important; /* Sesuaikan jarak atas dengan tinggi top bar baru */
+        padding-top: 84px !important;
+        padding-bottom: 36px !important;
+    }
+
+    .scroll-cue {
+        position: static !important;
+        transform: none !important;
+        margin-top: 16px;
+        order: 3;
     }
 }
