@@ -864,6 +864,7 @@ let scrollIdleTimer = null;
 let scrollRaf = null;
 
 function settleHeaderMotion() {
+    if (window.innerWidth <= 720) return;
     headerScale = 1;
     headerOpacity = 1;
     headerY = 0;
@@ -874,6 +875,7 @@ function settleHeaderMotion() {
 }
 
 function queueScrollMotion() {
+    if (window.innerWidth <= 720) return;
     if (scrollRaf) return;
     scrollRaf = requestAnimationFrame(() => {
         scrollRaf = null;
