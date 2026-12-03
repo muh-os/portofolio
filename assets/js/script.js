@@ -1199,27 +1199,58 @@ if (window.portfolioMotionLibraries) initializeMotionEnhancements();
     setActiveSchool("sd");
 })();
 
-// Perbaikan kontrol sentuh 3D ID Card di layar HP
+// Perbaikan kontrol sentuh & fisika 3D ID Card di layar HP
 window.addEventListener('DOMContentLoaded', () => {
-  const cardFrame = document.querySelector('iframe[src*="3d-card"]');
-  if (!cardFrame) return;
+  const initMobile3DCard = () => {
+    const cardFrame = document.querySelector('iframe[src*="3d-card"]') || document.querySelector('iframe');
+    if (!cardFrame) return false;
 
-  const applyTouchFix = () => {
     try {
       const doc = cardFrame.contentDocument;
       const win = cardFrame.contentWindow;
-      if (!doc || !win) return;
+      const canvas = doc && doc.querySelector('canvas');
+      if (!doc || !win || !canvas) return false;
 
+      if (canvas.dataset.touchFixed) return true;
+      canvas.dataset.touchFixed = 'true';
+
+      // Kunci semua lapisan pembungkus di dalam iframe agar geseran jari tidak dibatalkan browser
       const style = doc.createElement('style');
-      style.textContent = 'html, body, canvas { touch-action: none !important; overscroll-behavior: none; }';
+      style.textContent = 'html, body, div, canvas { touch-action: none !important; overscroll-behavior: none !important; }';
       doc.head.appendChild(style);
 
-      win.addEventListener('touchend', () => {
-        win.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
-      }, { passive: true });
-    } catch (e) {}
+      let activePointerId = null;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        activePointerId = e.pointerId;
+      }, { capture: true });
+
+      const releaseCard = () => {
+        if (activePointerId === null) return;
+        const id = activePointerId;
+        activePointerId = null;
+        canvas.dispatchEvent(new PointerEvent('pointerup', {
+          bubbles: true,
+          cancelable: true,
+          pointerId: id,
+          pointerType: 'touch',
+          isPrimary: true
+        }));
+      };
+
+      win.addEventListener('touchend', releaseCard, { passive: true });
+      win.addEventListener('touchcancel', releaseCard, { passive: true });
+      canvas.addEventListener('pointercancel', releaseCard);
+
+      return true;
+    } catch (e) {
+      return false;
+    }
   };
 
-  cardFrame.addEventListener('load', applyTouchFix);
-  applyTouchFix();
+  // Tunggu sampai canvas 3D di dalam iframe selesai dirender
+  const timer = setInterval(() => {
+    if (initMobile3DCard()) clearInterval(timer);
+  }, 500);
+  setTimeout(() => clearInterval(timer), 15000);
 });
