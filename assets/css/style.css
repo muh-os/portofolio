@@ -1503,10 +1503,6 @@ iframe[src*="3d-card"] {
 }
 
 /* Animasi loading sebelum 3D ID Card muncul */
-.hero-3d-stage {
-  position: relative;
-}
-
 .hero-3d-stage::before {
   content: "";
   position: absolute;

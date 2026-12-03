@@ -1199,66 +1199,6 @@ if (window.portfolioMotionLibraries) initializeMotionEnhancements();
     setActiveSchool("sd");
 })();
 
-// Perbaikan kontrol sentuh & fisika 3D ID Card di layar HP
-window.addEventListener('DOMContentLoaded', () => {
-  const initMobile3DCard = () => {
-    const cardFrame = document.querySelector('iframe[src*="3d-card"]') || document.querySelector('iframe');
-    if (!cardFrame) return false;
-
-    try {
-      const doc = cardFrame.contentDocument;
-      const win = cardFrame.contentWindow;
-      const canvas = doc && doc.querySelector('canvas');
-      if (!doc || !win || !canvas) return false;
-
-      if (canvas.dataset.touchFixed) return true;
-      canvas.dataset.touchFixed = 'true';
-
-      const stage = document.getElementById('hero3dStage');
-if (stage) stage.classList.add('is-loaded');
-
-      // Kunci semua lapisan pembungkus di dalam iframe agar geseran jari tidak dibatalkan browser
-      const style = doc.createElement('style');
-      style.textContent = 'html, body, div, canvas { touch-action: none !important; overscroll-behavior: none !important; }';
-      doc.head.appendChild(style);
-
-      let activePointerId = null;
-
-      canvas.addEventListener('pointerdown', (e) => {
-        activePointerId = e.pointerId;
-      }, { capture: true });
-
-      const releaseCard = () => {
-        if (activePointerId === null) return;
-        const id = activePointerId;
-        activePointerId = null;
-        canvas.dispatchEvent(new PointerEvent('pointerup', {
-          bubbles: true,
-          cancelable: true,
-          pointerId: id,
-          pointerType: 'touch',
-          isPrimary: true
-        }));
-      };
-
-      win.addEventListener('touchend', releaseCard, { passive: true });
-      win.addEventListener('touchcancel', releaseCard, { passive: true });
-      canvas.addEventListener('pointercancel', releaseCard);
-
-      return true;
-    } catch (e) {
-      return false;
-    }
-  };
-
-  // Tunggu sampai canvas 3D di dalam iframe selesai dirender
-setTimeout(() => {
-  clearInterval(timer);
-  const stage = document.getElementById('hero3dStage');
-  if (stage) stage.classList.add('is-loaded');
-}, 5000);
-});
-
 // Perbaikan kontrol sentuh & loading 3D ID Card
 window.addEventListener('DOMContentLoaded', () => {
   const showCard = () => {
